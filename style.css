@@ -1,0 +1,249 @@
+/* General Styles */
+:root {
+  --primary-color: #0d47a1; /* A professional blue */
+  --secondary-color: #f8f9fa; /* A lighter gray for sections */
+  --text-color: #333;
+  --header-color: #fff;
+  --header-height: 80px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height); /* Offset for fixed header */
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.7;
+  color: var(--text-color);
+  margin: 0;
+  background-color: #fff;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+}
+
+/* Header & Navigation */
+header {
+  background: var(--header-color);
+  color: var(--text-color);
+  padding: 0 20px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  height: var(--header-height);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.site-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+.site-title:hover {
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: var(--text-color);
+  font-weight: 500;
+  padding-bottom: 5px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+  text-decoration: none;
+}
+
+.mobile-nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* Main Content & Sections */
+main {
+  padding-top: var(--header-height);
+}
+
+section {
+  padding: 4rem 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+section:last-of-type {
+  border-bottom: none;
+}
+section:nth-child(even) {
+  background-color: var(--secondary-color);
+}
+
+section h2 {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+/* Profile Section */
+.profile .container {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+.profile-photo {
+  flex-basis: 250px;
+}
+.profile-photo img {
+  width: 100%;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.profile-info {
+  flex: 1;
+}
+
+/* Publications List */
+.publications-list {
+  list-style-type: none;
+  padding-left: 0;
+}
+.publications-list li {
+  margin-bottom: 1.2rem;
+  padding-left: 1.5rem;
+  position: relative;
+}
+.publications-list li::before {
+  content: "▪";
+  position: absolute;
+  left: 0;
+  color: var(--primary-color);
+}
+
+/* Team Section */
+.team-members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+.member {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 5px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+.member h3 {
+  font-size: 1.2rem;
+}
+.member p {
+  margin: 0;
+  color: #555;
+}
+.join-us {
+  background: #fff;
+  padding: 2rem;
+  text-align: center;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Contact Section */
+.contact-info {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem 0;
+  margin-top: 0;
+  background: #333;
+  color: #fff;
+}
+
+/* Responsive Design for Mobile */
+@media (max-width: 768px) {
+  .site-title {
+    font-size: 1.2rem;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: var(--header-height);
+    right: 0;
+    background: #fff;
+    width: 100%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  nav.active {
+    display: block;
+  }
+  nav ul {
+    flex-direction: column;
+    padding: 1rem 0;
+  }
+  nav li {
+    text-align: center;
+  }
+  nav a {
+    width: 100%;
+    display: block;
+    padding: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .mobile-nav-toggle {
+    display: block;
+  }
+
+  .profile .container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .profile-photo {
+    width: 50%;
+    margin-bottom: 1rem;
+  }
+}
